@@ -116,7 +116,7 @@ def create_app(qa_factory=None, importer_factory=None):
             if qa is not None and hasattr(qa, 'close'):
                 await run_in_threadpool(qa.close)
 
-    title = '企业私有知识库智能问答系统' if private_mode else '仓配 SaaS 实施与售后知识问答系统'
+    title = '企业私有知识库智能问答系统' if private_mode else '面向电商仓配 ERP 的多平台版本感知 RAG 检索系统'
     app = FastAPI(title=title, lifespan=lifespan)
 
     def allowed(connection):
@@ -440,7 +440,39 @@ def create_app(qa_factory=None, importer_factory=None):
 
 app = create_app()
 if __name__ == '__main__':
+    import socket
     import uvicorn
+    from base import Config
 
-    uvicorn.run(app, host=os.getenv('HOST', '127.0.0.1'), port=int(os.getenv('PORT', 8081)),
-                reload=False, access_log=False)
+    host = os.getenv('HOST', '127.0.0.1')
+    port = int(os.getenv('PORT', '8081'))
+    if host == '127.0.0.1':
+        with socket.socket() as probe:
+            if probe.connect_ex((host, port)) == 0:
+                raise SystemExit(f'端口 {port} 已占用。请检查 http://{host}:{port}/ 或先停止已有服务。')
+
+    if (not Config.PRIVATE_MODE and Config.mysql_password == '你的数据库密码'
+            and Config.mysql_host in ('localhost', '127.0.0.1', '::1')):
+        password = os.getenv('QA_MYSQL_PASSWORD')
+        if password is None and os.name == 'nt':
+            try:
+                import tkinter as tk
+                from tkinter import simpledialog
+                window = tk.Tk()
+                try:
+                    window.withdraw()
+                    window.attributes('-topmost', True)
+                    password = simpledialog.askstring(
+                        '仓配项目 · MySQL',
+                        f'请输入 {Config.mysql_user}@{Config.mysql_host} 的 MySQL 密码。\n'
+                        '只在本次运行中使用，取消将使用本地 CSV。',
+                        show='*', parent=window)
+                finally:
+                    window.destroy()
+            except Exception:
+                logger.warning('无法打开密码窗口，使用本地 CSV')
+        if password is not None:
+            Config.mysql_password = password.encode('utf-8')
+        del password
+
+    uvicorn.run(app, host=host, port=port, reload=False, access_log=False)

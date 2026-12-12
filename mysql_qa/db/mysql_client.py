@@ -20,11 +20,15 @@ class MySQLClient:
         self.faq_source = None
         self._has_source_doc = None
         self.csv_path = Path(__file__).with_name('faq_knowledge_base.csv')
+        if Config.mysql_password == '你的数据库密码':
+            logger.warning('未配置 MySQL 密码，FAQ 使用本地 CSV')
+            return
         try:
             self.conn = pymysql.connect(host=Config.mysql_host, user=Config.mysql_user,
                 password=Config.mysql_password, database=Config.mysql_db, charset='utf8mb4',
                 connect_timeout=3, read_timeout=10, write_timeout=10, autocommit=True)
             self.cursor = self.conn.cursor()
+            logger.info('MySQL 已连接，数据库：%s', Config.mysql_db)
         except Exception:
             logger.warning('MySQL 不可用，FAQ 改读本地 CSV', exc_info=True)
             self._shutdown_connection()
