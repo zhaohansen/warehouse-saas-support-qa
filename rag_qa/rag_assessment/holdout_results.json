@@ -1,0 +1,760 @@
+{
+  "k": 4,
+  "total": 26,
+  "hybrid_mode": "native",
+  "metrics": {
+    "dense": {
+      "top1": 17,
+      "hits": 25,
+      "mrr": 0.7949,
+      "misses": [
+        "H15"
+      ]
+    },
+    "hybrid": {
+      "top1": 21,
+      "hits": 25,
+      "mrr": 0.8654,
+      "misses": [
+        "H15"
+      ]
+    },
+    "hybrid_rerank": {
+      "top1": 19,
+      "hits": 23,
+      "mrr": 0.8077,
+      "misses": [
+        "H01",
+        "H05",
+        "H08"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "H01",
+      "expected": [
+        "订单列表查询（/order/searchList）"
+      ],
+      "dense": {
+        "titles": [
+          "订单列表查询（/order/searchList）",
+          "电子面单接入指南",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "电子面单常见对接场景"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "订单列表查询（/order/searchList）",
+          "电子面单常见对接场景",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "订单查询接入方案"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": []
+      }
+    },
+    {
+      "id": "H02",
+      "expected": [
+        "订单列表查询（/order/searchList）"
+      ],
+      "dense": {
+        "titles": [
+          "订单列表查询（/order/searchList）",
+          "trade_push.php（创建原始订单）",
+          "电子面单接入指南",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "订单列表查询（/order/searchList）",
+          "电子面单常见对接场景",
+          "电子面单接入指南",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "订单列表查询（/order/searchList）"
+        ]
+      }
+    },
+    {
+      "id": "H03",
+      "expected": [
+        "电子面单常见对接场景"
+      ],
+      "dense": {
+        "titles": [
+          "订单列表查询（/order/searchList）",
+          "电子面单常见对接场景",
+          "电子面单接入指南",
+          "电子面单接入指南"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "电子面单常见对接场景",
+          "订单列表查询（/order/searchList）",
+          "电子面单接入指南",
+          "finance.settle.Logistics.search（电子面单号查询）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "电子面单常见对接场景"
+        ]
+      }
+    },
+    {
+      "id": "H04",
+      "expected": [
+        "电子面单常见对接场景"
+      ],
+      "dense": {
+        "titles": [
+          "电子面单接入指南",
+          "电子面单常见对接场景",
+          "订单列表查询（/order/searchList）",
+          "订单查询接入方案"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "电子面单常见对接场景",
+          "电子面单接入指南",
+          "电子面单接入指南",
+          "订单列表查询（/order/searchList）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "电子面单常见对接场景",
+          "电子面单接入指南",
+          "订单列表查询（/order/searchList）",
+          "finance.settle.Logistics.search（电子面单号查询）"
+        ]
+      }
+    },
+    {
+      "id": "H05",
+      "expected": [
+        "订单查询接入方案"
+      ],
+      "dense": {
+        "titles": [
+          "订单查询接入方案",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "trade_push.php（创建原始订单）",
+          "电子面单接入指南"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "订单查询接入方案",
+          "电子面单接入指南",
+          "电子面单接入指南",
+          "电子面单常见对接场景"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": []
+      }
+    },
+    {
+      "id": "H06",
+      "expected": [
+        "订单查询接入方案"
+      ],
+      "dense": {
+        "titles": [
+          "订单查询接入方案",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "订单列表查询（/order/searchList）",
+          "trade_push.php（创建原始订单）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "订单查询接入方案",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "订单列表查询（/order/searchList）",
+          "finance.settle.Logistics.search（电子面单号查询）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "订单查询接入方案",
+          "订单列表查询（/order/searchList）"
+        ]
+      }
+    },
+    {
+      "id": "H07",
+      "expected": [
+        "电子面单接入指南"
+      ],
+      "dense": {
+        "titles": [
+          "电子面单接入指南",
+          "电子面单常见对接场景",
+          "电子面单接入指南",
+          "finance.settle.Logistics.search（电子面单号查询）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "电子面单接入指南",
+          "电子面单接入指南",
+          "电子面单常见对接场景",
+          "finance.settle.Logistics.search（电子面单号查询）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "电子面单接入指南"
+        ]
+      }
+    },
+    {
+      "id": "H08",
+      "expected": [
+        "电子面单接入指南"
+      ],
+      "dense": {
+        "titles": [
+          "电子面单接入指南",
+          "电子面单接入指南",
+          "电子面单常见对接场景",
+          "错误码说明"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "电子面单接入指南",
+          "电子面单接入指南",
+          "电子面单常见对接场景",
+          "finance.settle.Logistics.search（电子面单号查询）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": []
+      }
+    },
+    {
+      "id": "H09",
+      "expected": [
+        "trade_push.php（创建原始订单）"
+      ],
+      "dense": {
+        "titles": [
+          "旺店通开放平台接口适用版本对照（整理）",
+          "trade_push.php（创建原始订单）",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "api_goods_stock_change_query.php（查询库存同步）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "trade_push.php（创建原始订单）",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "stock_query.php（查询库存成本 可用库存数据）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "trade_push.php（创建原始订单）",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "旺店通开放平台接口适用版本对照（整理）"
+        ]
+      }
+    },
+    {
+      "id": "H10",
+      "expected": [
+        "trade_push.php（创建原始订单）"
+      ],
+      "dense": {
+        "titles": [
+          "trade_push.php（创建原始订单）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "错误码说明",
+          "api_goods_stock_change_query.php（查询库存同步）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "旺店通开放平台接口适用版本对照（整理）",
+          "trade_push.php（创建原始订单）",
+          "错误码说明",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "trade_push.php（创建原始订单）",
+          "错误码说明",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "api_goods_stock_change_query.php（查询库存同步）"
+        ]
+      }
+    },
+    {
+      "id": "H11",
+      "expected": [
+        "stockout_order_query_trade.php（查询销售出库单）"
+      ],
+      "dense": {
+        "titles": [
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "api_goods_stock_change_query.php（查询库存同步）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "trade_push.php（创建原始订单）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "finance.settle.Logistics.search（电子面单号查询）"
+        ]
+      }
+    },
+    {
+      "id": "H12",
+      "expected": [
+        "stockout_order_query_trade.php（查询销售出库单）"
+      ],
+      "dense": {
+        "titles": [
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "api_goods_stock_change_query.php（查询库存同步）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "错误码说明"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ]
+      }
+    },
+    {
+      "id": "H13",
+      "expected": [
+        "api_goods_stock_change_query.php（查询库存同步）"
+      ],
+      "dense": {
+        "titles": [
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "trade_push.php（创建原始订单）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）"
+        ]
+      }
+    },
+    {
+      "id": "H14",
+      "expected": [
+        "api_goods_stock_change_query.php（查询库存同步）"
+      ],
+      "dense": {
+        "titles": [
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）",
+          "stock_query.php（查询库存成本 可用库存数据）"
+        ]
+      }
+    },
+    {
+      "id": "H15",
+      "expected": [
+        "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）"
+      ],
+      "dense": {
+        "titles": [
+          "旺店通开放平台接口适用版本对照（整理）",
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "旺店通开放平台接口适用版本对照（整理）",
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "旺店通开放平台接口适用版本对照（整理）",
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）",
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ]
+      }
+    },
+    {
+      "id": "H16",
+      "expected": [
+        "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）"
+      ],
+      "dense": {
+        "titles": [
+          "旺店通开放平台接口适用版本对照（整理）",
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "trade_push.php（创建原始订单）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）"
+        ]
+      }
+    },
+    {
+      "id": "H17",
+      "expected": [
+        "错误码说明"
+      ],
+      "dense": {
+        "titles": [
+          "错误码说明",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "错误码说明",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "错误码说明",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "stock_query.php（查询库存成本 可用库存数据）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "错误码说明"
+        ]
+      }
+    },
+    {
+      "id": "H18",
+      "expected": [
+        "错误码说明"
+      ],
+      "dense": {
+        "titles": [
+          "错误码说明",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "trade_push.php（创建原始订单）",
+          "错误码说明"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "错误码说明",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "trade_push.php（创建原始订单）",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "错误码说明",
+          "trade_push.php（创建原始订单）"
+        ]
+      }
+    },
+    {
+      "id": "H19",
+      "expected": [
+        "finance.settle.Logistics.search（电子面单号查询）"
+      ],
+      "dense": {
+        "titles": [
+          "finance.settle.Logistics.search（电子面单号查询）",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "trade_push.php（创建原始订单）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "finance.settle.Logistics.search（电子面单号查询）",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "电子面单常见对接场景"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "finance.settle.Logistics.search（电子面单号查询）",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ]
+      }
+    },
+    {
+      "id": "H20",
+      "expected": [
+        "finance.settle.Logistics.search（电子面单号查询）"
+      ],
+      "dense": {
+        "titles": [
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "finance.settle.Logistics.search（电子面单号查询）",
+          "旺店通开放平台接口适用版本对照（整理）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "finance.settle.Logistics.search（电子面单号查询）",
+          "旺店通开放平台接口适用版本对照（整理）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "finance.settle.Logistics.search（电子面单号查询）",
+          "stock_query.php（查询库存成本 可用库存数据）"
+        ]
+      }
+    },
+    {
+      "id": "H21",
+      "expected": [
+        "旺店通开放平台接口适用版本对照（整理）"
+      ],
+      "dense": {
+        "titles": [
+          "旺店通开放平台接口适用版本对照（整理）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）",
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "旺店通开放平台接口适用版本对照（整理）",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "api_goods_stock_change_query.php（查询库存同步）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "旺店通开放平台接口适用版本对照（整理）",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ]
+      }
+    },
+    {
+      "id": "H22",
+      "expected": [
+        "旺店通开放平台接口适用版本对照（整理）"
+      ],
+      "dense": {
+        "titles": [
+          "旺店通开放平台接口适用版本对照（整理）",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）",
+          "api_goods_stock_change_query.php（查询库存同步）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "旺店通开放平台接口适用版本对照（整理）",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "trade_push.php（创建原始订单）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）"
+        ]
+      }
+    },
+    {
+      "id": "H23",
+      "expected": [
+        "客户端 V2.4.4 及以下版本的接口限制（整理）"
+      ],
+      "dense": {
+        "titles": [
+          "旺店通开放平台接口适用版本对照（整理）",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）",
+          "stock_query.php（查询库存成本 可用库存数据）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "旺店通开放平台接口适用版本对照（整理）",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）",
+          "stock_query.php（查询库存成本 可用库存数据）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "旺店通开放平台接口适用版本对照（整理）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ]
+      }
+    },
+    {
+      "id": "H24",
+      "expected": [
+        "客户端 V2.4.4 及以下版本的接口限制（整理）"
+      ],
+      "dense": {
+        "titles": [
+          "旺店通开放平台接口适用版本对照（整理）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）",
+          "错误码说明",
+          "api_goods_stock_change_query.php（查询库存同步）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "旺店通开放平台接口适用版本对照（整理）",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）",
+          "api_goods_stock_change_query.php（查询库存同步）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "客户端 V2.4.4 及以下版本的接口限制（整理）"
+        ]
+      }
+    },
+    {
+      "id": "H25",
+      "expected": [
+        "stock_query.php（查询库存成本 可用库存数据）"
+      ],
+      "dense": {
+        "titles": [
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "旺店通开放平台接口适用版本对照（整理）"
+        ]
+      }
+    },
+    {
+      "id": "H26",
+      "expected": [
+        "stock_query.php（查询库存成本 可用库存数据）"
+      ],
+      "dense": {
+        "titles": [
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "旺店通开放平台接口适用版本对照（整理）"
+        ]
+      },
+      "hybrid": {
+        "titles": [
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "旺店通开放平台接口适用版本对照（整理）"
+        ]
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "finance.settle.Logistics.search（电子面单号查询）"
+        ]
+      }
+    }
+  ]
+}

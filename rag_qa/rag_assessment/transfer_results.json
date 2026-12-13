@@ -1,0 +1,36 @@
+{
+  "total": 52,
+  "metrics": {
+    "accuracy": 0.9615384615384616,
+    "enterprise_precision": 0.9285714285714286,
+    "enterprise_recall": 1.0,
+    "enterprise_f1": 0.9629629629629629,
+    "general_precision": 1.0,
+    "general_recall": 0.9230769230769231,
+    "confusion_matrix": [
+      [
+        24,
+        2
+      ],
+      [
+        0,
+        26
+      ]
+    ],
+    "false_negatives_enterprise_as_general": [],
+    "false_positives_general_as_enterprise": [
+      {
+        "query": "账户余额和可用余额为什么会不同",
+        "true_label": "通用知识",
+        "predicted_label": "企业资料",
+        "confidence": 0.895248293876648
+      },
+      {
+        "query": "升级软件前为什么要备份",
+        "true_label": "通用知识",
+        "predicted_label": "企业资料",
+        "confidence": 0.9173994660377502
+      }
+    ]
+  }
+}

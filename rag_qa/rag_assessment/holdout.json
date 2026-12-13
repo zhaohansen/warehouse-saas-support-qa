@@ -1,0 +1,184 @@
+[
+  {
+    "id": "H01",
+    "question": "抖店能把四个月前下的订单全拉回来吗",
+    "expected_docs": [
+      "订单列表查询（/order/searchList）"
+    ]
+  },
+  {
+    "id": "H02",
+    "question": "抖音小店按更新时间拉单，风控中的单子可以直接发货吗",
+    "expected_docs": [
+      "订单列表查询（/order/searchList）"
+    ]
+  },
+  {
+    "id": "H03",
+    "question": "抖店打印时传的运单号要从哪个请求拿到",
+    "expected_docs": [
+      "电子面单常见对接场景"
+    ]
+  },
+  {
+    "id": "H04",
+    "question": "抖音商家想先取快递单号再批量打印，分别调哪个接口",
+    "expected_docs": [
+      "电子面单常见对接场景"
+    ]
+  },
+  {
+    "id": "H05",
+    "question": "拼多多新店铺首次接入怎么补齐前三个月的成交记录",
+    "expected_docs": [
+      "订单查询接入方案"
+    ]
+  },
+  {
+    "id": "H06",
+    "question": "拼多多按成交时间抓订单的接口适合做实时增量吗",
+    "expected_docs": [
+      "订单查询接入方案"
+    ]
+  },
+  {
+    "id": "H07",
+    "question": "拼多多网点有没有开通、账户还有几张面单，在哪里查",
+    "expected_docs": [
+      "电子面单接入指南"
+    ]
+  },
+  {
+    "id": "H08",
+    "question": "拼多多的面单余额不足，应该向谁申请开通并充值",
+    "expected_docs": [
+      "电子面单接入指南"
+    ]
+  },
+  {
+    "id": "H09",
+    "question": "旺店通已推送成功的销售订单还能通过原接口修改吗",
+    "expected_docs": [
+      "trade_push.php（创建原始订单）"
+    ]
+  },
+  {
+    "id": "H10",
+    "question": "平台店铺订单也能走旺店通的原始订单推送吗",
+    "expected_docs": [
+      "trade_push.php（创建原始订单）"
+    ]
+  },
+  {
+    "id": "H11",
+    "question": "旺店通销售出库单默认按发货时间还是创建时间增量拉取",
+    "expected_docs": [
+      "stockout_order_query_trade.php（查询销售出库单）"
+    ]
+  },
+  {
+    "id": "H12",
+    "question": "旺店通想分时段获取销售订单的出库明细，需要传哪两个时间",
+    "expected_docs": [
+      "stockout_order_query_trade.php（查询销售出库单）"
+    ]
+  },
+  {
+    "id": "H13",
+    "question": "自有店铺拉取变化的可销库存后为什么还要做回写",
+    "expected_docs": [
+      "api_goods_stock_change_query.php（查询库存同步）"
+    ]
+  },
+  {
+    "id": "H14",
+    "question": "旺店通只查库存变化不回传处理结果能完成同步吗",
+    "expected_docs": [
+      "api_goods_stock_change_query.php（查询库存同步）"
+    ]
+  },
+  {
+    "id": "H15",
+    "question": "旺店通要计算自有平台货品应该同步多少件该用什么方法",
+    "expected_docs": [
+      "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）"
+    ]
+  },
+  {
+    "id": "H16",
+    "question": "calcStockWithAuth 的替代方法对店铺类型有限制吗",
+    "expected_docs": [
+      "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）"
+    ]
+  },
+  {
+    "id": "H17",
+    "question": "旺店通报 app auth fail 应该核对哪些访问参数",
+    "expected_docs": [
+      "错误码说明"
+    ]
+  },
+  {
+    "id": "H18",
+    "question": "旺店通提示验证失败，应用密钥和账号哪几项要查",
+    "expected_docs": [
+      "错误码说明"
+    ]
+  },
+  {
+    "id": "H19",
+    "question": "旺店通按修改时间查电子面单号可以一次跨两小时吗",
+    "expected_docs": [
+      "finance.settle.Logistics.search（电子面单号查询）"
+    ]
+  },
+  {
+    "id": "H20",
+    "question": "旺店通物流面单号增量查询依据哪个时间字段",
+    "expected_docs": [
+      "finance.settle.Logistics.search（电子面单号查询）"
+    ]
+  },
+  {
+    "id": "H21",
+    "question": "旺店通有没有把多个接口的客户端最低版本放在一起的清单",
+    "expected_docs": [
+      "旺店通开放平台接口适用版本对照（整理）"
+    ]
+  },
+  {
+    "id": "H22",
+    "question": "准备升级旺店通，想对照订单推送和销售出库查询各自的最低版本",
+    "expected_docs": [
+      "旺店通开放平台接口适用版本对照（整理）"
+    ]
+  },
+  {
+    "id": "H23",
+    "question": "客户停留在旺店通 2.4.4，哪些接口会受到限制",
+    "expected_docs": [
+      "客户端 V2.4.4 及以下版本的接口限制（整理）"
+    ]
+  },
+  {
+    "id": "H24",
+    "question": "旺店通老客户端不能升级，想看 2.4.4 及以下的不兼容项",
+    "expected_docs": [
+      "客户端 V2.4.4 及以下版本的接口限制（整理）"
+    ]
+  },
+  {
+    "id": "H25",
+    "question": "网页版旺店通哪里能同时查成本和可用库存",
+    "expected_docs": [
+      "stock_query.php（查询库存成本 可用库存数据）"
+    ]
+  },
+  {
+    "id": "H26",
+    "question": "旺店通网页端增量获取库存是看最后修改时间吗",
+    "expected_docs": [
+      "stock_query.php（查询库存成本 可用库存数据）"
+    ]
+  }
+]

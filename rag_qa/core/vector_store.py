@@ -117,7 +117,9 @@ class VectorStore:
             database=conf.MILVUS_DATABASE_NAME,
             load_reranker=True,
             uri=None,
+            *, rerank_context=True,
     ):
+        self.rerank_context = rerank_context
         self._model_lock = threading.RLock()
         self.collection_name = collection_name
         self.host = host
@@ -318,12 +320,14 @@ class VectorStore:
         """
         该函数用于执行: 混合检索(稠密 + 稀疏向量) + 结果重排序, 返回精准父文档
         :param query: 用户查询文本
-        :param k: 混合检索返回的TopK子块数量
+        :param k: 返回父块上限，重排模式同时受 CANDIDATE_M 限制
         :param source_filter: 资料分类过滤条件
         :param filters: 业务筛选，支持 product / platform / version
         :param retrieval_mode: 对照实验检索方式（dense、hybrid、hybrid_rerank）
         :return: 重排序后的Top-M个父文档列表(M是从conf中获取的)
         """
+        if not isinstance(k, int) or isinstance(k, bool) or k <= 0:
+            raise ValueError("k 必须为正整数")
         if retrieval_mode not in {'dense', 'hybrid', 'hybrid_rerank'}:
             raise ValueError('无效的检索方式')
         # 来源过滤统一校验，避免未经校验的字符串拼进 Milvus 表达式。
@@ -342,6 +346,24 @@ class VectorStore:
         dense_query_vector, sparse_query_vector = self._query_vectors(query)
         filter_expr = build_filter_expression(source_filter, filters)
 
+        while True:
+            results = self._recall(dense_query_vector, sparse_query_vector, recall_k,
+                                   filter_expr, retrieval_mode)
+            sub_chunks = [self._doc_from_hit(hit["entity"]) for hit in results]
+            parent_docs = self._get_unique_parent_docs(sub_chunks)
+            if not version_filter:
+                break
+            parent_docs = filter_documents_by_version(parent_docs, version_filter)
+            # 仅在候选被截断且适用父块不足时扩召，复用查询向量。
+            if len(parent_docs) >= k or len(results) < recall_k or recall_k >= 200:
+                break
+            recall_k = min(200, recall_k * 2)
+
+        if retrieval_mode != 'hybrid_rerank':
+            return parent_docs[:k]
+        return self.rerank_documents(rerank_query or query, parent_docs, fuse_recall=True)[:k]
+
+    def _recall(self, dense_query_vector, sparse_query_vector, recall_k, filter_expr, retrieval_mode):
         if retrieval_mode == 'dense':
             results = self.client.search(
                 collection_name=self.collection_name, data=[dense_query_vector], anns_field='dense_vector',
@@ -384,21 +406,7 @@ class VectorStore:
                 results = self._client_side_hybrid(dense_query_vector, sparse_query_vector, recall_k, filter_expr)
         else:
             results = self._client_side_hybrid(dense_query_vector, sparse_query_vector, recall_k, filter_expr)
-
-        sub_chunks = [self._doc_from_hit(hit["entity"]) for hit in results]
-
-        # 从子块中提取去重的父文档 -> 避免同一父块的多个子块重复返回.
-        parent_docs = self._get_unique_parent_docs(sub_chunks)
-        if version_filter:
-            # 保留“完全覆盖”和“部分覆盖”的资料；后者在 context 中必须说明附加条件，
-            # “多版本对照”只证明可用于比较，不进入逐条适用的上下文。
-            parent_docs = filter_documents_by_version(parent_docs, version_filter)
-            if not parent_docs:
-                logger.info('版本筛选 %s 后没有可用资料', version_filter)
-
-        if retrieval_mode != 'hybrid_rerank':
-            return parent_docs[:k]
-        return self.rerank_documents(rerank_query or query, parent_docs)
+        return results
 
     def _query_vectors(self, query):
         """把查询编码成 float32 稠密向量与 Milvus 稀疏字典。"""
@@ -440,19 +448,37 @@ class VectorStore:
                 'collection': self.collection_name, 'hybrid_mode': self.hybrid_mode}
 
     @serialized_model
-    def rerank_documents(self, query, documents):
+    def rerank_documents(self, query, documents, *, fuse_recall=False):
         if not documents: return []
         if self.reranker is None:
             self.reranker = CrossEncoder(self.reranker_path, device=self.reranker_device)
-        pairs = [[query, doc.page_content] for doc in documents]
+        pairs = []
+        for doc in documents:
+            text = doc.page_content
+            if self.rerank_context:
+                # Only the model sees this prefix. Preserve original evidence for citations.
+                prefix = " ".join(str(doc.metadata.get(key) or "") for key in
+                                  ("platform", "product", "doc_title", "section"))
+                if prefix.strip():
+                    text = prefix + "\n" + text
+            pairs.append([query, text])
         scores = np.atleast_1d(self.reranker.predict(pairs, activation_fct=torch.nn.Sigmoid()))
-        ranked = sorted(zip(scores, documents), key=lambda item: float(item[0]), reverse=True)
+        # 先排除非法或低置信候选，保留原始模型分数供回答门槛使用。
         result = []
-        for score, doc in ranked:
-            if not np.isfinite(score) or float(score) < conf.MIN_SCORE: continue
+        for score, doc in zip(scores, documents):
+            if not np.isfinite(score) or float(score) < conf.MIN_SCORE:
+                continue
             doc.metadata['score'] = float(score)
             result.append(doc)
-        return result[:conf.CANDIDATE_M]
+        ranked = sorted(result, key=lambda doc: doc.metadata['score'], reverse=True)
+        if fuse_recall:
+            # 两份排名同权，平局沿用混合召回顺序。多路改写拼接列表没有统一召回名次。
+            ranks = {id(doc): rank for rank, doc in enumerate(ranked, 1)}
+            def fused(item):
+                rank, doc = item
+                return 1 / (RRF_K + rank) + 1 / (RRF_K + ranks[id(doc)])
+            ranked = [doc for _, doc in sorted(enumerate(result, 1), key=fused, reverse=True)]
+        return ranked[:conf.CANDIDATE_M]
 
     def _get_unique_parent_docs(self, sub_chunks):
         parent_contents = set()

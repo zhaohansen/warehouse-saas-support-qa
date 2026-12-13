@@ -1,0 +1,36 @@
+{
+  "total": 44,
+  "metrics": {
+    "accuracy": 0.9545454545454546,
+    "enterprise_precision": 0.9230769230769231,
+    "enterprise_recall": 1.0,
+    "enterprise_f1": 0.96,
+    "general_precision": 1.0,
+    "general_recall": 0.9,
+    "confusion_matrix": [
+      [
+        18,
+        2
+      ],
+      [
+        0,
+        24
+      ]
+    ],
+    "false_negatives_enterprise_as_general": [],
+    "false_positives_general_as_enterprise": [
+      {
+        "query": "数据库事务的隔离级别有哪些？",
+        "true_label": "通用知识",
+        "predicted_label": "企业资料",
+        "confidence": 0.5105990171432495
+      },
+      {
+        "query": "条件格式在哪里设置？",
+        "true_label": "通用知识",
+        "predicted_label": "企业资料",
+        "confidence": 0.9857454299926758
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@
 
 - **业务背景与检索痛点**：仓配实施对接同时涉及 ERP（旺店通）与多个电商开放平台（抖店、拼多多）。接口路径与错误码要求精确词项匹配，现场故障描述又多为口语化表达；更重要的是，**同一接口在不同客户端版本下适用结论可能完全相反**（如 `trade_push.php` 在客户端 V2.4.4 及以下不支持，V2.4.5.0 起支持），纯向量相似度检索极易跨平台串台或返回错误版本的文档。
 - **核心检索架构**：父子分块（子块 300 字精准定位字段与错误码、父块 1200 字保留前置条件与限制）+ BGE-M3 稠密与稀疏双路召回 + Milvus 表达式预筛与 `WeightedRanker` 混合融合 + 版本区间语义过滤 + BGE-Reranker 交叉编码重排 + 缺关键现场信息前置追问。
-- **可证伪评估闭环**：针对初期规则评估漏检“越界引用 `[9]`”与“关键词命中但结论写反”的缺陷，重构 `v2` 结构化评估口径（18 题基准集：文档命中 13/13、引用合法 13/13、版本筛选 6/6、缺信息追问 3/3、资料不足拒答 2/2），并包含 12 题检索消融对照实验（稠密 vs 混合 vs 混合+重排）。
+- **可证伪评估闭环**：针对初期规则评估漏检“越界引用 `[9]`”与“关键词命中但结论写反”的缺陷，重构 `v2` 结构化评估口径（18 题基准集：文档命中 13/13、引用合法 13/13、版本筛选 6/6、缺信息追问 3/3、资料不足拒答 2/2），另含公开仓配 13 题检索对照与私有模式 12 题独立实验（稠密 vs 混合 vs 混合+重排）。
 
 > **项目性质与数据边界说明**：本项目为个人工程实践项目，非企业线上生产系统。知识库基于旺店通开放平台、抖音电商开放平台、拼多多开放平台的公开 API 文档、帮助文档与本人整理的版本对照说明构建，未使用任何未授权的企业内部资料或真实客户业务数据。
 
@@ -52,7 +52,7 @@
 ### 3.2 版本区间语义判断与后置过滤取舍
 - 版本号统一补零对齐至 4 段（`V2.4.5` 与 `V2.4.5.0` 等价），支持判定「`V2.4.5.0 及以上`」「`V2.4.4 及以下`」「`全版本`」「`多版本对照`」「`网页版`」「`平台最新`」。
 - 区分**完全覆盖 / 部分重叠 / 不适用 / 仅供对照**四类关系：仅部分覆盖时向提示词注入“版本适用范围提示”要求写明附加条件；全部候选仅部分覆盖时先追问完整版本号；“多版本对照”不混入单版本直接适用结论。
-- 启用版本筛选时，Milvus 初始召回池自动扩大至 **3 倍（上限 200）** 以缓解后置过滤漏召回；但若极端情况下前排全被其他版本占据，仍可能过滤为空（属召回/过滤阶段边界，未做按版本分桶预索引）。
+- 启用版本筛选时，Milvus 初始召回池自动扩大至 **3 倍（上限 200）**。若返回数量达到请求上限且适用父块不足 k 个，则复用查询向量逐次翻倍扩召，最多取 200 个候选；但若极端情况下前排全被其他版本占据，仍可能过滤为空（属召回/过滤阶段边界，未做按版本分桶预索引）。
 
 ### 3.3 引用校验边界
 - 代码确保正文中出现的 `[n]` 全部对应本轮真实返回的父块编号，并展示标题、章节、产品、平台、版本与原文 URL；
@@ -72,8 +72,9 @@
 ### 4.2 建库、启动与健康检查
 
 ```powershell
-# 1. 复制配置模板并按本机修改端口与模型路径
-copy base/config.example.ini base/config.ini
+python -m pip install -r requirements.txt
+# 1. 首次使用时复制配置模板，再修改端口和模型路径
+if (!(Test-Path base/config.ini)) { Copy-Item base/config.example.ini base/config.ini }
 
 # 2. 文档解析、父子切分与向量入库
 python -m rag_qa.main --data-processing
@@ -137,14 +138,54 @@ python -m rag_qa.rag_assessment.private_retrieval
 
 ---
 
+### 5.3 公开仓配检索对照（2026-12-13）
+
+建库后运行 python -m rag_qa.rag_assessment.public_retrieval。从 18 题中取有预期文档的 13 题，使用原问题和题设筛选条件，按预期标题至少命中一个计分。仅测检索，不调用生成模型。模型为 BGE-M3 和 bge-reranker-large，使用本机 Milvus 原生混合召回。
+
+| 方式 | 首条命中 | 前四条命中 |
+| --- | --- | --- |
+| 稠密 | 12/13 | 13/13 |
+| 混合 | 13/13 | 13/13 |
+| 混合与重排排名融合 | 13/13 | 13/13 |
+
+[原始对照](rag_qa/rag_assessment/public_before.json)中仅按模型分数重排时首条命中 11/13，E05、E16 均下滑到第二位。调整后，单路查询对通过最低分的候选按召回和模型名次做等权 RRF，平局保留召回顺序，回答门槛仍使用原始模型分数。[复测明细](rag_qa/rag_assessment/public_after.json)与混合召回持平。用同一组题定位和回归，不能推断新问题效果。上节 18 题为历史生成记录。
+
+### 5.4 在新问法上复查重排
+
+[26 条人工编写的问题](rag_qa/rag_assessment/holdout.json)覆盖 13 份资料，每份 2 条。原问题直接检索，不提供筛选条件。按前四个父块中的完整标题精确匹配计分，MRR@4 对每题首次命中名次取倒数后求平均，未命中记零。此次只测检索，不含生成、追问和引用判断。
+
+| 本机 Milvus 原生模式 | 首条命中 | 前四条命中 | MRR@4 |
+| --- | ---: | ---: | ---: |
+| 稠密 | 17/26 | 25/26 | 0.7949 |
+| 混合 | 21/26 | 25/26 | 0.8654 |
+| [混合与正文重排融合](rag_qa/rag_assessment/holdout_results.json) | 19/26 | 23/26 | 0.8077 |
+| [混合与带上下文重排融合](rag_qa/rag_assessment/context_results.json) | 22/26 | 26/26 | 0.9167 |
+
+H01、H05、H08 在混合召回中位居第一，原重排后候选为空。现在默认将平台、产品、标题和章节拼在正文前交给重排器，保留原文用于引用，分数阈值不变。新题已用于改进方案，属于开发回归，不证明新用户效果。[原有 13 题复查](rag_qa/rag_assessment/public_context.json)仍使用 5.3 的标题匹配规则。
+
+### 5.5 分类器复测与复现
+
+[原 44 题](rag_qa/rag_assessment/classifier_results.json)判对 42 题，该集合参与训练时选择最佳检查点。另取上述 26 个业务问题和 [26 个通用问题](rag_qa/rag_assessment/general_questions.txt)，与原 240 条数据按问题文本去重。[专用 BERT 单模型](rag_qa/rag_assessment/transfer_results.json)在这 52 条手编样本上判对 50 条，企业资料类精确率 92.86%、召回率 100%、F1 0.963。混淆矩阵按通用、企业排列，真值为行，预测为列，分别为 [24, 2] 和 [0, 26]。两个误报涉及账户余额和升级备份。该结果只覆盖分类器，不代表规则组合路由或回答质量。
+
+~~~powershell
+# 完成建库后，依次复现正文基线、当前带上下文的方案
+python -m rag_qa.rag_assessment.benchmark
+python -m rag_qa.rag_assessment.benchmark --context
+# 需要单独准备专用分类器权重
+python -m rag_qa.rag_assessment.benchmark --classifier rag_qa/models/bert_enterprise_classifier
+python -m rag_qa.rag_assessment.benchmark --classifier rag_qa/models/bert_enterprise_classifier --transfer
+~~~
+
 ## 6. 自动化测试
+
+测试默认使用仓库内的配置模板，可通过 QA_CONFIG_PATH 显式指定。专用 BERT 权重不随仓库分发，缺失时默认检索。
 
 ```powershell
 python -m pytest tests -q
 node tests/test_upload_selection.js
 ```
 
-Python 单元测试 **128 项通过，另含 55 个子断言（subtests）全部通过**，覆盖版本尾部零等价与区间重叠（`test_version_scope.py`）、追问与多轮继承边界（`test_triage_clarification.py`）、评估器反例守卫（`test_warehouse_eval_guards.py`）及 FAQ 范围切换隔离（`test_faq_api_integration.py`）。
+Python 单元测试 **134 项通过，另含 55 个子断言（subtests）全部通过**，覆盖版本尾部零等价与区间重叠（`test_version_scope.py`）、追问与多轮继承边界（`test_triage_clarification.py`）、评估器反例守卫（`test_warehouse_eval_guards.py`）及 FAQ 范围切换隔离（`test_faq_api_integration.py`）。
 
 ---
 

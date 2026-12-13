@@ -1,0 +1,404 @@
+{
+  "k": 4,
+  "total": 13,
+  "hybrid_mode": "native",
+  "hits": {
+    "dense": 13,
+    "hybrid": 13,
+    "hybrid_rerank": 13
+  },
+  "rows": [
+    {
+      "id": "E01",
+      "expected": [
+        "电子面单常见对接场景"
+      ],
+      "dense": {
+        "titles": [
+          "电子面单常见对接场景",
+          "订单列表查询（/order/searchList）"
+        ],
+        "hit": true
+      },
+      "hybrid": {
+        "titles": [
+          "电子面单常见对接场景",
+          "订单列表查询（/order/searchList）"
+        ],
+        "hit": true
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "电子面单常见对接场景",
+          "订单列表查询（/order/searchList）"
+        ],
+        "hit": true
+      }
+    },
+    {
+      "id": "E02",
+      "expected": [
+        "电子面单常见对接场景"
+      ],
+      "dense": {
+        "titles": [
+          "电子面单常见对接场景",
+          "订单列表查询（/order/searchList）"
+        ],
+        "hit": true
+      },
+      "hybrid": {
+        "titles": [
+          "电子面单常见对接场景",
+          "订单列表查询（/order/searchList）"
+        ],
+        "hit": true
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "电子面单常见对接场景"
+        ],
+        "hit": true
+      }
+    },
+    {
+      "id": "E03",
+      "expected": [
+        "客户端 V2.4.4 及以下版本的接口限制（整理）"
+      ],
+      "dense": {
+        "titles": [
+          "客户端 V2.4.4 及以下版本的接口限制（整理）",
+          "错误码说明",
+          "finance.settle.Logistics.search（电子面单号查询）",
+          "错误码说明"
+        ],
+        "hit": true
+      },
+      "hybrid": {
+        "titles": [
+          "客户端 V2.4.4 及以下版本的接口限制（整理）",
+          "finance.settle.Logistics.search（电子面单号查询）",
+          "错误码说明",
+          "错误码说明"
+        ],
+        "hit": true
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "客户端 V2.4.4 及以下版本的接口限制（整理）"
+        ],
+        "hit": true
+      }
+    },
+    {
+      "id": "E04",
+      "expected": [
+        "trade_push.php（创建原始订单）"
+      ],
+      "dense": {
+        "titles": [
+          "trade_push.php（创建原始订单）",
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "错误码说明",
+          "finance.settle.Logistics.search（电子面单号查询）"
+        ],
+        "hit": true
+      },
+      "hybrid": {
+        "titles": [
+          "trade_push.php（创建原始订单）",
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "错误码说明",
+          "finance.settle.Logistics.search（电子面单号查询）"
+        ],
+        "hit": true
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "trade_push.php（创建原始订单）",
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "finance.settle.Logistics.search（电子面单号查询）",
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）"
+        ],
+        "hit": true
+      }
+    },
+    {
+      "id": "E05",
+      "expected": [
+        "api_goods_stock_change_query.php（查询库存同步）"
+      ],
+      "dense": {
+        "titles": [
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）",
+          "trade_push.php（创建原始订单）",
+          "错误码说明"
+        ],
+        "hit": true
+      },
+      "hybrid": {
+        "titles": [
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）",
+          "trade_push.php（创建原始订单）",
+          "错误码说明"
+        ],
+        "hit": true
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）",
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "finance.settle.Logistics.search（电子面单号查询）"
+        ],
+        "hit": true
+      }
+    },
+    {
+      "id": "E06",
+      "expected": [
+        "api_goods_stock_change_query.php（查询库存同步）"
+      ],
+      "dense": {
+        "titles": [
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）",
+          "trade_push.php（创建原始订单）",
+          "finance.settle.Logistics.search（电子面单号查询）"
+        ],
+        "hit": true
+      },
+      "hybrid": {
+        "titles": [
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）",
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）"
+        ],
+        "hit": true
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）"
+        ],
+        "hit": true
+      }
+    },
+    {
+      "id": "E07",
+      "expected": [
+        "stockout_order_query_trade.php（查询销售出库单）"
+      ],
+      "dense": {
+        "titles": [
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "trade_push.php（创建原始订单）"
+        ],
+        "hit": true
+      },
+      "hybrid": {
+        "titles": [
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "finance.settle.Logistics.search（电子面单号查询）"
+        ],
+        "hit": true
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）"
+        ],
+        "hit": true
+      }
+    },
+    {
+      "id": "E08",
+      "expected": [
+        "电子面单接入指南"
+      ],
+      "dense": {
+        "titles": [
+          "电子面单接入指南",
+          "电子面单接入指南",
+          "订单查询接入方案"
+        ],
+        "hit": true
+      },
+      "hybrid": {
+        "titles": [
+          "电子面单接入指南",
+          "电子面单接入指南",
+          "订单查询接入方案"
+        ],
+        "hit": true
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "电子面单接入指南"
+        ],
+        "hit": true
+      }
+    },
+    {
+      "id": "E09",
+      "expected": [
+        "stock_query.php（查询库存成本 可用库存数据）"
+      ],
+      "dense": {
+        "titles": [
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "错误码说明",
+          "错误码说明"
+        ],
+        "hit": true
+      },
+      "hybrid": {
+        "titles": [
+          "stock_query.php（查询库存成本 可用库存数据）",
+          "错误码说明",
+          "错误码说明"
+        ],
+        "hit": true
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "stock_query.php（查询库存成本 可用库存数据）"
+        ],
+        "hit": true
+      }
+    },
+    {
+      "id": "E13",
+      "expected": [
+        "trade_push.php（创建原始订单）"
+      ],
+      "dense": {
+        "titles": [
+          "trade_push.php（创建原始订单）",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "api_goods_stock_change_query.php（查询库存同步）",
+          "错误码说明"
+        ],
+        "hit": true
+      },
+      "hybrid": {
+        "titles": [
+          "trade_push.php（创建原始订单）",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "finance.settle.Logistics.search（电子面单号查询）",
+          "错误码说明"
+        ],
+        "hit": true
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "trade_push.php（创建原始订单）",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ],
+        "hit": true
+      }
+    },
+    {
+      "id": "E14",
+      "expected": [
+        "客户端 V2.4.4 及以下版本的接口限制（整理）"
+      ],
+      "dense": {
+        "titles": [
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）",
+          "错误码说明",
+          "finance.settle.Logistics.search（电子面单号查询）"
+        ],
+        "hit": true
+      },
+      "hybrid": {
+        "titles": [
+          "客户端 V2.4.4 及以下版本的接口限制（整理）",
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）",
+          "错误码说明",
+          "finance.settle.Logistics.search（电子面单号查询）"
+        ],
+        "hit": true
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "客户端 V2.4.4 及以下版本的接口限制（整理）",
+          "sales.StockSync.calcStock（计算自有平台货品应该同步的库存）",
+          "finance.settle.Logistics.search（电子面单号查询）"
+        ],
+        "hit": true
+      }
+    },
+    {
+      "id": "E15",
+      "expected": [
+        "电子面单常见对接场景"
+      ],
+      "dense": {
+        "titles": [
+          "电子面单常见对接场景",
+          "订单列表查询（/order/searchList）"
+        ],
+        "hit": true
+      },
+      "hybrid": {
+        "titles": [
+          "电子面单常见对接场景",
+          "订单列表查询（/order/searchList）"
+        ],
+        "hit": true
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "电子面单常见对接场景",
+          "订单列表查询（/order/searchList）"
+        ],
+        "hit": true
+      }
+    },
+    {
+      "id": "E16",
+      "expected": [
+        "客户端 V2.4.4 及以下版本的接口限制（整理）",
+        "trade_push.php（创建原始订单）"
+      ],
+      "dense": {
+        "titles": [
+          "trade_push.php（创建原始订单）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "stockout_order_query_trade.php（查询销售出库单）",
+          "api_goods_stock_change_query.php（查询库存同步）"
+        ],
+        "hit": true
+      },
+      "hybrid": {
+        "titles": [
+          "trade_push.php（创建原始订单）",
+          "旺店通开放平台接口适用版本对照（整理）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ],
+        "hit": true
+      },
+      "hybrid_rerank": {
+        "titles": [
+          "旺店通开放平台接口适用版本对照（整理）",
+          "trade_push.php（创建原始订单）",
+          "客户端 V2.4.4 及以下版本的接口限制（整理）",
+          "stockout_order_query_trade.php（查询销售出库单）"
+        ],
+        "hit": true
+      }
+    }
+  ]
+}
