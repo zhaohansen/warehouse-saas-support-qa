@@ -308,8 +308,7 @@ class RAGSystem:
     def retrieve_and_merge(self, query, source_filter=None, strategy=None, filters=None, cancel_event=None):
         """先选择策略，再检索原问题；增强策略结果与原问题结果合并后统一重排一次。"""
         if cancel_event is not None and cancel_event.is_set():
-            from concurrent.futures import CancelledError as _CancelledError
-            raise _CancelledError('生成已取消')
+            raise CancelledError('生成已取消')
         if getattr(self, 'private_mode', False):
             strategy = '直接检索'
         if not strategy:
@@ -320,16 +319,14 @@ class RAGSystem:
                 strategy = '直接检索'
 
         if cancel_event is not None and cancel_event.is_set():
-            from concurrent.futures import CancelledError as _CancelledError
-            raise _CancelledError('生成已取消')
+            raise CancelledError('生成已取消')
 
         # 不论选中策略，都先检索原问题。
         direct_docs = self.vector_store.hybrid_search_with_rerank(
             query, k=conf.RETRIEVAL_K, source_filter=source_filter, filters=filters)
 
         if cancel_event is not None and cancel_event.is_set():
-            from concurrent.futures import CancelledError as _CancelledError
-            raise _CancelledError('生成已取消')
+            raise CancelledError('生成已取消')
 
         if strategy == '回溯问题检索':
             enhanced_docs = self._retrieve_with_backtracking(
@@ -344,8 +341,7 @@ class RAGSystem:
             enhanced_docs = []
 
         if cancel_event is not None and cancel_event.is_set():
-            from concurrent.futures import CancelledError as _CancelledError
-            raise _CancelledError('生成已取消')
+            raise CancelledError('生成已取消')
 
         if enhanced_docs:
             unique_docs = {}
@@ -360,7 +356,8 @@ class RAGSystem:
                     strategy, len(direct_docs), len(enhanced_docs), len(final_docs))
         return final_docs
 
-    def _prepare_answer(self, query, source_filter=None, history=None, filters=None, cancel_event=None):
+    def _prepare_answer(self, query, source_filter=None, history=None, filters=None, cancel_event=None,
+                        on_status=None):
         private_mode = getattr(self, 'private_mode', False)
         if private_mode:
             source_filter = 'internal_docs'
@@ -369,7 +366,13 @@ class RAGSystem:
         previous = history[-1] if history else {}
         previous_answer = (previous.get('answer') or '') if isinstance(previous, dict) else ''
         previous_sources = previous.get('sources') if isinstance(previous, dict) else None
-        previous_was_clarification = is_clarification_answer(previous_answer)
+        status = previous.get('answer_status')
+        if status is None:  # 兼容尚未记录状态的历史消息
+            if is_clarification_answer(previous_answer):
+                status = 'clarification'
+            elif any(marker in previous_answer for marker in ('没有找到足够相关的资料', '资料不足')):
+                status = 'insufficient'
+        previous_was_clarification = status == 'clarification'
         # 只有本轮确实在补上一轮追问的信息时才继承问题；否则新问题不能被旧追问带偏。
         answering_clarification = previous_was_clarification and is_clarification_reply(query)
         retrieval_query = query
@@ -389,8 +392,7 @@ class RAGSystem:
             else:
                 retrieval_query = anchor + "\n后续问题：" + query
         # 连续追问时，上一轮已经检索到来源、刚做过追问或明确提示资料不足，本轮继续按企业问题处理。
-        inherits_local = bool(previous_sources) or answering_clarification or any(
-            marker in previous_answer for marker in ('没有找到足够相关的资料', '资料不足'))
+        inherits_local = bool(previous_sources) or answering_clarification or status == 'insufficient'
         needs_local = (bool(source_filter) or _requires_local_evidence(query, source_filter, filters)
                        or (bool(is_follow_up) and inherits_local)
                        or _follow_up_requires_local_evidence(query, anchor))
@@ -426,6 +428,8 @@ class RAGSystem:
             if clarification:
                 logger.info('信息不足，先追问 | 领域：%s | 缺少：%s',
                             clarification['domain'], '、'.join(clarification['missing']))
+                if on_status:
+                    on_status('clarification')
                 return None, [], clarification['question']
         if not needs_local:
             # 普通知识问题不检索企业资料，避免无关文档被当作用户问题的依据。
@@ -442,9 +446,9 @@ class RAGSystem:
             else:
                 documents = self.retrieve_and_merge(
                     retrieval_query, source_filter=source_filter, filters=filters)
+        except CancelledError:
+            raise
         except Exception as exc:
-            if exc.__class__.__name__ == 'CancelledError':
-                raise
             logger.exception('知识检索失败')
             raise RetrievalError('知识库检索暂时失败，请确认向量库服务正常后重试。') from exc
         # 召回成功不等于与问题相关：分数过低时按未命中处理，避免用无关资料编造答案。
@@ -454,6 +458,8 @@ class RAGSystem:
             if not documents:
                 logger.info('检索到的资料相关度低于阈值 %.2f，按资料不足处理', conf.MIN_ANSWER_SCORE)
         if not documents:
+            if on_status:
+                on_status('insufficient')
             filter_text = '、'.join(f'{label}：{value}' for label, value in
                                     (('产品', (filters or {}).get('product')),
                                      ('平台', (filters or {}).get('platform')),
@@ -475,6 +481,8 @@ class RAGSystem:
             # 先追问完整版本号，避免把“部分重叠”当成“全部适用”。
             if all(doc.metadata.get('version_match') == 'partial' for doc in documents) \
                     and parse_version_selection(version_filter)['kind'] in ('at_least', 'at_most'):
+                if on_status:
+                    on_status('clarification')
                 return None, [], (
                     f'资料只覆盖“{version_filter}”的一部分，无法确认你的具体客户端版本是否适用。'
                     '请补充完整版本号（例如 V2.4.4.6）？')
@@ -510,14 +518,10 @@ class RAGSystem:
         return prompt, selected, None
 
     def generate_answer_stream(self, query, source_filter=None, history=None, on_context=None,
-                               cancel_event=None, filters=None):
+                               cancel_event=None, filters=None, on_status=None):
         if cancel_event and cancel_event.is_set(): raise CancelledError('生成已取消')
-        if cancel_event is not None:
-            prompt, documents, direct = self._prepare_answer(
-                query, source_filter, history, filters, cancel_event=cancel_event)
-        else:
-            prompt, documents, direct = self._prepare_answer(
-                query, source_filter, history, filters)
+        prompt, documents, direct = self._prepare_answer(
+            query, source_filter, history, filters, cancel_event, on_status)
         if cancel_event and cancel_event.is_set(): raise CancelledError('生成已取消')
         if on_context: on_context(documents)
         if direct:

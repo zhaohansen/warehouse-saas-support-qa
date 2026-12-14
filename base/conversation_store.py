@@ -23,7 +23,8 @@ class ConversationStore:
                     session_id TEXT NOT NULL, question TEXT NOT NULL,
                     answer TEXT NOT NULL, timestamp REAL NOT NULL,
                     sources TEXT NOT NULL DEFAULT '[]',
-                    subject TEXT NOT NULL DEFAULT ''
+                    subject TEXT NOT NULL DEFAULT '',
+                    answer_status TEXT
                 );
                 CREATE INDEX IF NOT EXISTS idx_history_session ON conversations(session_id, id);
                 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT);
@@ -31,6 +32,10 @@ class ConversationStore:
             columns = {row['name'] for row in db.execute('PRAGMA table_info(conversations)')}
             if 'subject' not in columns:
                 db.execute("ALTER TABLE conversations ADD COLUMN subject TEXT NOT NULL DEFAULT ''")
+
+            # 旧记录保持 NULL，读取时兼容原先的文案判断。
+            if 'answer_status' not in columns:
+                db.execute("ALTER TABLE conversations ADD COLUMN answer_status TEXT")
 
     @contextmanager
     def connect(self):
@@ -42,13 +47,13 @@ class ConversationStore:
         finally:
             db.close()
 
-    def add(self, session_id, question, answer, sources=None, subject=None):
+    def add(self, session_id, question, answer, sources=None, subject=None, answer_status='answered'):
         if not session_id: return
         with _WRITE_LOCK, self.connect() as db:
-            db.execute('''INSERT INTO conversations(session_id,question,answer,timestamp,sources,subject)
-                          VALUES(?,?,?,?,?,?)''',
+            db.execute('''INSERT INTO conversations(session_id,question,answer,timestamp,sources,subject,answer_status)
+                          VALUES(?,?,?,?,?,?,?)''',
                        (session_id, question, answer, time.time(), json.dumps(sources or [], ensure_ascii=False),
-                        subject or ''))
+                        subject or '', answer_status))
 
     def history(self, session_id, limit=200, subject=None):
         # 网页读取完整会话；模型上下文在指定分类时只读取同分类记录。
@@ -57,10 +62,10 @@ class ConversationStore:
             session_id, max(1, min(int(limit), 500)))
         with self.connect() as db:
             rows = db.execute(
-                'SELECT question,answer,sources,subject FROM conversations WHERE session_id=?' + clause +
+                'SELECT question,answer,sources,subject,answer_status FROM conversations WHERE session_id=?' + clause +
                 ' ORDER BY id DESC LIMIT ?', parameters).fetchall()
         return [{'question': row['question'], 'answer': row['answer'], 'sources': json.loads(row['sources']),
-                 'subject': row['subject']} for row in reversed(rows)]
+                 'subject': row['subject'], 'answer_status': row['answer_status']} for row in reversed(rows)]
 
     def sessions(self, limit=50):
         with self.connect() as db:

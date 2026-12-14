@@ -123,7 +123,10 @@ class PrepareAnswerTests(unittest.TestCase):
 
     def test_login_question_without_hits_reports_missing_material(self):
         system = FakeSystem([])
-        prompt, documents, direct = self.prepare_answer(system, '无法登录协作平台应该联系谁？')
+        statuses = []
+        prompt, documents, direct = self.prepare_answer(
+            system, '无法登录协作平台应该联系谁？', on_status=statuses.append)
+        self.assertEqual(statuses, ['insufficient'])
         self.assertIsNone(prompt)
         self.assertEqual(documents, [])
         self.assertIn('资料不足', direct)
@@ -226,6 +229,18 @@ class PrepareAnswerTests(unittest.TestCase):
         self.assertEqual(len(system.retrieval_calls), 1)
         self.assertIn('VPN 是什么？', system.retrieval_calls[0][0])
         self.assertIn('那怎么申请？', system.retrieval_calls[0][0])
+
+    def test_structured_status_overrides_answer_wording(self):
+        for status, answer, should_search in [
+            ('insufficient', '暂时无法解答。', True),
+            ('answered', '资料不足只是一个示例。', False),
+            (None, '资料不足', True),
+        ]:
+            with self.subTest(status=status):
+                system = FakeSystem([])
+                history = [{'question': 'VPN 是什么？', 'answer': answer, 'answer_status': status}]
+                self.prepare_answer(system, '那它有什么缺点？', history=history)
+                self.assertEqual(bool(system.retrieval_calls), should_search)
 
     def test_follow_up_after_tech_definition_without_action_stays_general(self):
         system = FakeSystem([document(score=0.9)])

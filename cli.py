@@ -106,8 +106,9 @@ class IntegratedQASystem:
     def list_sessions(self, limit=50):
         return self.history.sessions(limit)
 
-    def update_session_history(self, session_id, question, answer, sources=None, subject=None):
-        self.history.add(session_id, question, answer, sources, subject=subject)
+    def update_session_history(self, session_id, question, answer, sources=None, subject=None,
+                               answer_status='answered'):
+        self.history.add(session_id, question, answer, sources, subject=subject, answer_status=answer_status)
 
     def save_fixed_answer(self, session_id, question, answer, subject=None):
         """固定回答也走会话锁，避免与清空同一会话发生竞态。"""
@@ -218,11 +219,17 @@ class IntegratedQASystem:
         history = self.get_session_history(session_id, subject=history_subject) if session_id else []
         self._check_cancelled(cancel_event)
         sources = []
+        answer_status = 'answered'
+
+        def on_status(status):
+            nonlocal answer_status
+            answer_status = status
+
         def on_context(documents):
             sources.extend(self._source_labels(documents))
             if source_callback: source_callback(sources)
         stream_kwargs = dict(source_filter=source_filter, history=history, on_context=on_context,
-                             filters=filters)
+                             filters=filters, on_status=on_status)
         if cancel_event is not None: stream_kwargs['cancel_event'] = cancel_event
         stream = self.rag_system.generate_answer_stream(query, **stream_kwargs)
         parts = []
@@ -239,7 +246,9 @@ class IntegratedQASystem:
         answer = ''.join(parts)
         if not answer.strip(): raise RuntimeError('模型未返回有效回答，请重试')
         # 生成被取消或失败时不会执行到这里，因此不会把不完整的回答保存为完整回答。
-        if session_id: self.update_session_history(session_id, query, answer, sources, subject=history_subject)
+        if session_id:
+            self.update_session_history(session_id, query, answer, sources, subject=history_subject,
+                                        answer_status=answer_status)
         yield '', True
 
     def close(self):
